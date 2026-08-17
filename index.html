@@ -1,345 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>MetroPark</title>
-
+    <title>MetroPark - Reservation</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
+    <div class="container">
 
-        <div class="logo">
-            🏍️ MetroPark
-        </div>
+        <h1>MetroPark</h1>
 
-        <button class="booking-btn">
-            My Booking
-        </button>
+        <div class="parking-card">
 
-    </header>
+            <h2>Parking B</h2>
 
+            <p>📍 250 m from Metro Station</p>
 
-    <!-- Main Home Section -->
-    <main class="hero">
+            <p>Available Slots: <span id="availableSlots">18</span></p>
 
-        <div class="hero-content">
+            <p>Selected Slot: <strong>B-18</strong></p>
 
-            <p class="small-heading">
-                SMART PARKING FOR METRO COMMUTERS
-            </p>
-
-            <h1>
-                Park Smart.<br>
-                Ride the Metro.<br>
-                <span>Skip the Search.</span>
-            </h1>
-
-            <p class="description">
-                Find, reserve and navigate to convenient
-                two-wheeler parking near your Metro station.
-            </p>
-
-
-            <!-- Station Selection -->
-            <div class="station-box">
-
-                <label for="station">
-                    📍 Select Metro Station
-                </label>
-
-                <select id="station">
-
-                    <option value="">
-                        Choose your station
-                    </option>
-
-                    <option value="jaiprakash-nagar">
-                        Jaiprakash Nagar
-                    </option>
-
-                    <option value="airport">
-                        Airport
-                    </option>
-
-                    <option value="sitabuldi">
-                        Sitabuldi
-                    </option>
-
-                    <option value="congress-nagar">
-                        Congress Nagar
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- Find Parking Button -->
-            <button class="find-btn">
-                FIND PARKING →
-            </button>
+            <button id="reserveBtn">Reserve Slot</button>
 
         </div>
 
 
-        <!-- Smart Parking Visual -->
-        <div class="parking-visual">
+        <div id="bookingSection" class="booking-section">
 
-            <div class="visual-card">
+            <h2>Reservation Confirmed ✅</h2>
 
-                <div class="visual-header">
+            <p>Parking: <strong>Parking B</strong></p>
 
-                    <span>🚇</span>
+            <p>Slot: <strong>B-18</strong></p>
 
-                    <div>
-                        <strong>Metro Station</strong>
-                        <small>Jaiprakash Nagar</small>
-                    </div>
+            <p>Booking ID: <strong id="bookingId"></strong></p>
 
-                </div>
+            <h3>Reservation expires in:</h3>
 
+            <div id="timer">10:00</div>
 
-                <div class="route-line">
+            <div id="qrcode"></div>
 
-                    <div class="route-dot metro-dot"></div>
-
-                    <div class="route"></div>
-
-                    <div class="route-dot parking-dot"></div>
-
-                </div>
-
-
-                <div class="parking-status">
-
-                    <div class="parking-icon">
-                        🅿️
-                    </div>
-
-                    <div class="parking-info">
-
-                        <strong>Parking B</strong>
-
-                        <span>
-                            250 m from station
-                        </span>
-
-                    </div>
-
-                    <div class="available">
-
-                        <strong>18</strong>
-
-                        <span>slots</span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="recommended">
-                    ⭐ Recommended for you
-                </div>
-
-            </div>
-
-                </div>
-
-    </main>
-
-
-    <!-- Parking Results Section -->
-
-    <section class="parking-results" id="parkingResults">
-
-        <div class="results-header">
-
-            <button class="back-btn" id="backBtn">
-                ← Back
-            </button>
-
-            <div>
-                <p class="small-heading">SMART PARKING</p>
-
-                <h2>
-                    Parking near
-                    <span id="selectedStation">
-                        Jaiprakash Nagar
-                    </span>
-                </h2>
-
-                <p class="results-description">
-                    Choose the most convenient two-wheeler parking space.
-                </p>
-            </div>
+            <p id="status"></p>
 
         </div>
 
-
-        <div class="parking-grid">
-
-
-            <!-- Parking A -->
-
-            <div class="parking-card">
-
-                <div class="card-top">
-
-                    <div>
-                        <h3>Parking A</h3>
-
-                        <p>
-                            📍 150 m from station
-                        </p>
-                    </div>
-
-                    <span class="demand high">
-                        HIGH DEMAND
-                    </span>
-
-                </div>
+    </div>
 
 
-                <div class="availability">
-
-                    <div class="availability-text">
-                        <strong>5</strong>
-                        <span>/ 20 slots available</span>
-                    </div>
-
-                    <div class="progress">
-                        <div
-                            class="progress-fill low"
-                            style="width: 25%;">
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <button class="view-btn">
-                    View Parking
-                </button>
-
-            </div>
-
-
-            <!-- Parking B -->
-
-            <div class="parking-card recommended-card">
-
-                <div class="recommended-label">
-                    ⭐ RECOMMENDED FOR YOU
-                </div>
-
-                <div class="card-top">
-
-                    <div>
-                        <h3>Parking B</h3>
-
-                        <p>
-                            📍 250 m from station
-                        </p>
-                    </div>
-
-                    <span class="demand medium">
-                        MODERATE
-                    </span>
-
-                </div>
-
-
-                <div class="availability">
-
-                    <div class="availability-text">
-                        <strong>18</strong>
-                        <span>/ 30 slots available</span>
-                    </div>
-
-                    <div class="progress">
-                        <div
-                            class="progress-fill good"
-                            style="width: 60%;">
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <div class="recommendation-reasons">
-
-                    <p>✓ Good availability</p>
-                    <p>✓ Convenient distance</p>
-                    <p>✓ Lower expected congestion</p>
-
-                </div>
-
-
-                <button class="reserve-btn">
-                    RESERVE SLOT →
-                </button>
-
-            </div>
-
-
-            <!-- Parking C -->
-
-            <div class="parking-card">
-
-                <div class="card-top">
-
-                    <div>
-                        <h3>Parking C</h3>
-
-                        <p>
-                            📍 400 m from station
-                        </p>
-                    </div>
-
-                    <span class="demand low-demand">
-                        LOW DEMAND
-                    </span>
-
-                </div>
-
-
-                <div class="availability">
-
-                    <div class="availability-text">
-                        <strong>25</strong>
-                        <span>/ 40 slots available</span>
-                    </div>
-
-                    <div class="progress">
-                        <div
-                            class="progress-fill good"
-                            style="width: 62%;">
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <button class="view-btn">
-                    View Parking
-                </button>
-
-            </div>
-
-
-        </div>
-
-    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script src="script.js"></script>
 
 </body>
-
 </html>
